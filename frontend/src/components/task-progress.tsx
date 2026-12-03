@@ -30,6 +30,9 @@ export function TaskProgress({ tasks }: TaskProgressProps) {
         </span>
       </div>
       <Progress
+        // El relleno de `ui/progress.tsx` es `bg-primary` y ese fichero no se
+        // edita a mano: el color del token `progress` se le pone desde aquí.
+        className="bg-progress/20 [&>[data-slot=progress-indicator]]:bg-progress"
         value={percent}
         aria-labelledby="task-progress-label"
         aria-valuetext={`${summary} (${percent} %)`}
